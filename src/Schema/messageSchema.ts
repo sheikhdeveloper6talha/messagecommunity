@@ -1,5 +1,9 @@
-import {z} from 'zod'
+import { z } from 'zod'
 
 export const ContentValidation = z.object({
-    content : z.string()
+    content: z
+        .string()
+        .min(10 , {message : "content must be at least 10 character"})
+        .max(300 , {message : "content must be no longer than  300 character"})
+
 })
