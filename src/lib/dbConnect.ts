@@ -13,8 +13,14 @@ if(connection.isConnection){
     return
 }
 try {
-  const mongoDb =  await mongoose.connect(process.env.MONGOURI || '' , {})
+  const db =  await mongoose.connect(process.env.MONGOURI || '' , {})
+connection.isConnection = db.connections[0].readyState
+console.log("db is connected");
+
 } catch (error) {
+    console.log("db is connection faild" , error);
     
+    process.exit(1)
 }
 } 
+export default dbConnect
